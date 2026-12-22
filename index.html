@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vural Meriç Parlak</title>
+<meta name="description" content="Computer engineering student in Istanbul who designs, builds and playtests games. Looking for a game product internship.">
+<meta property="og:title" content="Vural Meriç Parlak">
+<meta property="og:description" content="Computer engineering student who designs, builds and playtests games. Three of them are playable on this page.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#221e2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23221e2e'/%3E%3Ccircle cx='14' cy='18' r='8' fill='%23ff9eaa'/%3E%3Ccircle cx='25' cy='8' r='3' fill='%23ffe57f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="night nav">
+  <a class="name" href="#top">Vural Meriç Parlak</a>
+  <nav aria-label="Main">
+    <a href="#games">Games</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="night hero" id="top">
+  <div class="intro">
+    <h1>I design games, watch people play them, then fix what frustrates them.</h1>
+    <p>I'm Vural, a computer engineering student in Istanbul. I've built three games and spent five months as a product manager intern on a mobile app. I'm looking for a game product internship.</p>
+    <p class="actions">
+      <a class="btn main" href="#contact">Get in touch</a>
+      <a class="btn" href="Vural-Meric-Parlak-CV.pdf" download>Download CV</a>
+    </p>
+  </div>
+
+  <div class="orbit" role="group" aria-label="Orbyte, playable demo">
+    <svg id="space" viewBox="0 0 600 520" aria-label="Drag the planets to bend the ball's path into the ring">
+      <defs>
+        <radialGradient id="g0" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#ffc3c4"/><stop offset=".55" stop-color="#ff9eaa"/><stop offset="1" stop-color="#c9607f"/></radialGradient>
+        <radialGradient id="g1" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#d8f7ea"/><stop offset=".55" stop-color="#b5ead7"/><stop offset="1" stop-color="#5fa99a"/></radialGradient>
+        <radialGradient id="rock" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#6d6484"/><stop offset="1" stop-color="#3b344e"/></radialGradient>
+      </defs>
+      <g id="stars"></g>
+      <g id="goal"></g>
+      <g id="rocks"></g>
+      <polyline id="path" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 10"/>
+      <g id="planets"></g>
+      <circle id="ball" r="13" fill="#fff"/>
+    </svg>
+    <div class="controls">
+      <button class="btn main" id="launch">Launch</button>
+      <button class="btn" id="next">Next level</button>
+      <p id="orbitMsg" role="status">Drag the planet until the path meets the ring.</p>
+    </div>
+  </div>
+</section>
+
+<section class="night about" id="games">
+  <div>
+    <h2>Orbyte</h2>
+    <p class="tech">Unity, C#, Android</p>
+    <p><a href="https://github.com/Vural039/Orbyte">Orbyte on GitHub</a></p>
+  </div>
+  <div>
+    <p class="lead">A 2D physics puzzle where you use the gravity of planets to guide an object to its goal.</p>
+    <p>The game above is a small browser version of it.</p>
+  </div>
+  <ul>
+    <li>A live trajectory preview lets players plan before launching, which makes the core mechanic easier to learn.</li>
+    <li>I designed five levels and playtested them with club members.</li>
+  </ul>
+</section>
+
+<section class="pink game">
+  <div class="text">
+    <h2>MemoryGrid</h2>
+    <p class="tech">Flutter, Dart, Supabase</p>
+    <p class="lead">Study the grid. It disappears. Rebuild it from memory, block by block.</p>
+    <dl class="story">
+      <div><dt>What 14 playtesters showed me</dt><dd>Difficulty ramped up too fast.</dd></div>
+      <div><dt>What I changed</dt><dd>Smoother level transitions, with a grid that grows gradually and colors that unlock over time.</dd></div>
+      <div><dt>What I added</dt><dd>Combo scoring to reward skilled play, and an online leaderboard to drive competition.</dd></div>
+    </dl>
+    <p><a href="https://github.com/Vural039/MemoryGrid">MemoryGrid on GitHub</a></p>
+  </div>
+  <div class="device" role="group" aria-label="MemoryGrid, playable demo">
+    <div class="hud"><span id="mLevel"></span><span id="mScore"></span><span id="mLives"></span></div>
+    <div id="grid"></div>
+    <div id="queue" aria-label="Queue"></div>
+    <div id="tray" aria-label="Blocks"></div>
+    <p id="mMsg" role="status"></p>
+    <button class="btn main" id="mStart">Start</button>
+  </div>
+</section>
+
+<section class="yellow game flip">
+  <div class="text">
+    <h2>FluidSort</h2>
+    <p class="tech">Unity, C#, Android</p>
+    <p class="lead">My take on the water sort puzzle, built to study the genre's core loop and level design.</p>
+    <p>Each bottle is a stack: the last layer in is the first one out. That one rule handles both the pouring logic and the order of the layers.</p>
+    <p><a href="https://github.com/Vural039/FluidSort">FluidSort on GitHub</a></p>
+  </div>
+  <div class="lab" role="group" aria-label="FluidSort, playable demo">
+    <div id="bottles"></div>
+    <div class="controls">
+      <button class="btn" id="undo">Undo</button>
+      <button class="btn" id="fresh">New puzzle</button>
+      <p id="fMsg" role="status">Tap a bottle, then tap where to pour.</p>
+    </div>
+  </div>
+</section>
+
+<section class="white" id="experience">
+  <h2>Experience</h2>
+  <article>
+    <p class="when">Oct 2026 – present</p>
+    <div><h3>Işık IEEE Game Development Club</h3><p>Member</p></div>
+    <ul>
+      <li>Assign and coordinate tasks across a 4-person team building the club's game in Godot and Rust.</li>
+      <li>Contribute to game design and build core mechanics, including the player state machine.</li>
+    </ul>
+  </article>
+  <article>
+    <p class="when">Feb 2026 – present</p>
+    <div><h3>Işık University</h3><p>Student Assistant, Object-Oriented Programming Lab</p></div>
+    <ul>
+      <li>Support 50+ students in weekly Java lab sessions on concepts such as inheritance and polymorphism.</li>
+      <li>Grade weekly quizzes and assignments, and help students debug their code one-on-one.</li>
+    </ul>
+  </article>
+  <article>
+    <p class="when">Jul – Aug 2026</p>
+    <div><h3>Eren Perakende</h3><p>IT Intern, Istanbul</p></div>
+    <ul>
+      <li>Contributed to an internal QR-based attendance system for employees, with a web dashboard for managers.</li>
+      <li>Built features using Flutter and React on a .NET backend.</li>
+      <li>Wrote Oracle stored procedures and triggers that record check-ins and check-outs automatically.</li>
+    </ul>
+  </article>
+  <article>
+    <p class="when">Jun – Oct 2024</p>
+    <div><h3>Albert Health</h3><p>Product Manager Intern, hybrid, Istanbul</p></div>
+    <ul>
+      <li>Contributed to a mobile app for an insurance company in a Scrum team, across sprint planning and stand-ups.</li>
+      <li>Tested new Android builds against requirements and logged bugs and usability issues in Jira.</li>
+      <li>Analyzed competing apps and shared feature and UX findings to inform product decisions.</li>
+      <li>Worked with Figma designs and Jira boards to keep design, development and business teams aligned.</li>
+    </ul>
+  </article>
+</section>
+
+<section class="lilac split" id="skills">
+  <div>
+    <h2>Skills</h2>
+    <dl class="skills">
+      <div><dt>Product and design</dt><dd>Jira, Figma, Agile/Scrum, playtesting, competitor analysis</dd></div>
+      <div><dt>Game development</dt><dd>Unity, Godot, Flutter</dd></div>
+      <div><dt>Programming</dt><dd>C#, Dart, Java, Python, SQL, .NET, React</dd></div>
+      <div><dt>Databases</dt><dd>Supabase, Oracle, MySQL</dd></div>
+      <div><dt>AI tools</dt><dd>Claude, Gemini, for assisted coding and prototyping</dd></div>
+      <div><dt>Languages</dt><dd>Turkish (native), English (intermediate)</dd></div>
+    </dl>
+  </div>
+  <div>
+    <h2>Education</h2>
+    <h3>Işık University, Istanbul</h3>
+    <p>B.Sc. in Computer Engineering<br>2023 – expected 2027<br>GPA 3.06 / 4.00</p>
+    <h3>Relevant coursework</h3>
+    <ul>
+      <li>Introduction to Game Development</li>
+      <li>Human-Computer Interaction</li>
+      <li>Database Systems</li>
+      <li>Object-Oriented Programming</li>
+      <li>Data Structures and Algorithms</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="night" id="contact">
+  <h2>Have a game product internship? I'd like to hear about it.</h2>
+  <p><a class="mail" href="mailto:mericparlak077@gmail.com">mericparlak077@gmail.com</a></p>
+  <p class="links">
+    <a href="https://linkedin.com/in/vural-meric-parlak-490a24307">LinkedIn</a>
+    <a href="https://github.com/Vural039">GitHub</a>
+    <a href="Vural-Meric-Parlak-CV.pdf" download>CV (PDF)</a>
+    <span>Istanbul, Türkiye</span>
+  </p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+/* Palette comes from MemoryGrid's own block colors. */
+:root{
+  color-scheme:light;
+  --plum:#221e2e; --pink:#ff9eaa; --mint:#b5ead7; --yellow:#ffe57f;
+  --lilac:#e8d3ff; --blue:#8f9bd8; --white:#fff;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--plum);color:var(--plum);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+h1,h2{font-weight:600;line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,4.1vw,52px)}
+h2{font-size:clamp(32px,3.8vw,48px)}
+h3{font-size:19px;font-weight:600;line-height:1.3}
+p,li,dd{max-width:62ch}
+ul{padding-left:1.1em}
+li+li{margin-top:.5em}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+
+header,section,footer{padding:clamp(48px,6vw,88px) max(5vw,20px,calc((100vw - 1240px)/2))}
+.night{background:var(--plum);color:#fff}
+.pink{background:var(--pink)}
+.yellow{background:var(--yellow)}
+.white{background:var(--white)}
+.lilac{background:var(--lilac)}
+
+.skip{position:absolute;left:-999px;background:#fff;padding:12px;z-index:9}
+.skip:focus{left:8px;top:8px}
+
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding-block:14px}
+.nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.nav nav a:hover{text-decoration:underline}
+.nav nav{display:flex;gap:clamp(14px,2.4vw,32px)}
+.name{font-weight:600}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:14px;border:2px solid currentColor;background:none;font-weight:500;text-decoration:none}
+.btn:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.btn.main{background:var(--yellow);border-color:var(--yellow);color:var(--plum)}
+.btn.main:hover{background:#fff;border-color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.controls p{flex:1 1 200px}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(16px,2vw,32px) clamp(40px,5vw,72px);overflow:clip}
+.intro{display:grid;gap:24px}
+.intro p{font-size:18px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+#space{display:block;width:100%;overflow:visible;user-select:none}
+.planet{cursor:grab;touch-action:none;outline:none}
+.planet:active{cursor:grabbing}
+.planet:focus-visible .halo{stroke:#fff;stroke-width:4}
+#ball,#path{pointer-events:none}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.6fr);gap:32px;padding-top:0}
+.about>div{display:grid;gap:10px;align-content:start}
+.tech{font-weight:500}
+.lead{font-size:clamp(20px,1.9vw,24px);line-height:1.35}
+
+/* Games */
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.game .text{display:grid;gap:20px}
+.game .tech{margin-top:-10px}
+.flip .text{order:2}
+.story{display:grid;gap:16px}
+dt{font-weight:600}
+
+.device{background:var(--plum);color:#fff;border-radius:36px;padding:24px;width:min(100%,400px);margin-inline:auto;display:grid;gap:14px;box-shadow:14px 14px 0 #d9677c}
+.hud{display:flex;justify-content:space-between;font-weight:500}
+#grid{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+#grid button{aspect-ratio:1;padding:0;border:0;border-radius:16%;background:#3a344b}
+#grid button.on{background:var(--c)}
+#grid button.bad{background:#fff}
+#grid button:not(:disabled):hover:not(.on){background:#4b4460}
+#queue,#tray{display:flex;gap:8px;align-items:center;min-height:48px}
+#queue{border:2px dashed #6d6484;border-radius:14px;padding:6px 12px;min-height:56px;font-size:15px}
+.block{width:48px;height:48px;border:0;border-radius:12px;background:var(--c)}
+#queue .block{width:34px;height:34px;border-radius:9px}
+#queue .block:first-child{outline:3px solid #fff}
+#mMsg{min-height:3.1em}
+
+.lab{display:grid;gap:32px}
+#bottles{display:grid;grid-template-columns:repeat(6,minmax(0,64px));gap:clamp(8px,1.6vw,20px);justify-content:center;padding-top:24px}
+.bottle{height:clamp(190px,23vw,260px);padding:5px;border:4px solid var(--plum);border-top-width:0;border-radius:6px 6px 32px 32px;background:#fff8dc;display:flex;flex-direction:column-reverse;transition:transform .15s}
+.bottle.up{transform:translateY(-20px)}
+.bottle i{display:block;height:23.5%;background:var(--c)}
+.bottle i:first-child{border-radius:0 0 22px 22px}
+.lab .controls{justify-content:center}
+
+/* Experience */
+.white h2{margin-bottom:32px}
+article{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.9fr);gap:8px 32px;padding-block:28px;border-top:2px solid var(--plum)}
+.when{font-weight:500}
+
+.split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(40px,6vw,96px)}
+.split h2{margin-bottom:28px}
+.split h3{margin-bottom:6px}
+.split p+h3{margin-top:24px}
+.split li+li{margin-top:.2em}
+.skills{display:grid;gap:14px}
+.skills div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 20px}
+
+footer{display:grid;gap:24px}
+footer h2{max-width:18em}
+.mail{font-size:clamp(21px,3vw,34px);font-weight:500;color:var(--pink);overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px;max-width:none}
+.links>*{min-height:44px;display:inline-flex;align-items:center}
+
+@media(max-width:860px){
+  .hero,.about,.game,.split{grid-template-columns:minmax(0,1fr)}
+  .flip .text{order:0}
+  article{grid-template-columns:minmax(0,1fr)}
+  .about{gap:20px}
+}
+@media(max-width:480px){
+  .skills div{grid-template-columns:minmax(0,1fr)}
+  .nav nav{width:100%;justify-content:space-between}
+  .device{padding:18px;border-radius:28px;box-shadow:8px 8px 0 #d9677c}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
